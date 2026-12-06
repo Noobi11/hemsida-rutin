@@ -85,6 +85,12 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 ### GEO (AI search)
 - [ ] `llms.txt` per llmstxt.org: H1, quote, sections with links, "Optional". Generate it in the
       build so new pages are included. See `snippets/llms.txt`. [18]
+- [ ] `llms.txt` links the home page, about, contact and every service and guide as markdown
+      links, not as URLs in a sentence. [21b]
+- [ ] `llms-full.txt` and a `.md` copy of every page: add `tools/llms-md.mjs` to the build
+      (copy it into the site's `scripts/`). Static site without a build: run it, and commit the
+      files. [21a]
+- [ ] `.txt` and `.md` files are sent with `charset=utf-8` (see `snippets/vercel.json`). [21c]
 - [ ] `robots.txt` does not block GPTBot, ClaudeBot, PerplexityBot or Google-Extended. [19]
 - [ ] One H1 per page, clean heading order, facts in plain text: prices, what is included,
       who it is for. [21]

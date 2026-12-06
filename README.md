@@ -15,7 +15,8 @@ The most important rule: **no scroll twitch on phones.** See section 0 in `ROUTI
 | `snippets/` | Code to copy: viewport lock, head basics, background video, robots.txt, vercel.json, llms.txt, JSON-LD, favicon set |
 | `tools/mobile-test.mjs` | Finds the scroll twitch: emulates an iPhone and toggles the address bar height while it scrolls |
 | `tools/review.mjs` | Every page from the sitemap on four devices: overflow, broken or stretched images, small text, console errors, 404 status |
-| `tools/seo.py` | Built HTML: h1, canonical, og:image, lang, JSON-LD, alt text, `#` links, thin pages, broken links, robots/sitemap/llms.txt |
+| `tools/seo.py` | Built HTML: h1, canonical, og:image, lang, JSON-LD, alt text, `#` links, thin pages, broken links, robots/sitemap/llms.txt/llms-full.txt |
+| `tools/llms-md.mjs` | After the build: a markdown copy of every page in `llms.txt`, `llms-full.txt`, and the `text/markdown` link in each page |
 | `tools/titles.py` | Built HTML: title and description length, duplicates, same site name at the end |
 | `tools/speed.mjs` | FCP, LCP, CLS, requests and size on slow 4G |
 | `skills/website-routine/` | The Claude Code skill that loads the routine |
@@ -43,6 +44,7 @@ Set `CHROME_PATH` if the browser is not found.
 ```bash
 node tools/mobile-test.mjs http://localhost:3000 / /services /contact
 node tools/review.mjs https://test-address.vercel.app --shots shots
+node tools/llms-md.mjs out https://example.com
 python tools/seo.py out
 python tools/titles.py out
 node tools/speed.mjs https://test-address.vercel.app /

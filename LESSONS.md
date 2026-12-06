@@ -40,6 +40,9 @@ What happened. Why it matters. The fix, and where the snippet or tool is.
 19. **robots.txt must not block GPTBot, ClaudeBot or PerplexityBot.** *(NK Solutions)*
 20. **English version under `/en` with a language switch.** *(NK Solutions, Pond)*
 21. **One H1 per page, clean heading order, facts in plain text:** prices and what is included. AI answers quote plain facts. *(NK Solutions)*
+21a. **`llms-full.txt` and a markdown copy of every page.** llmstxt.org also asks for these. `llms.txt` alone gives only the links, so an AI tool must still read the HTML. Run `tools/llms-md.mjs` after the build: it writes `/page.md` (or `/page/index.html.md`), `llms-full.txt` and a `<link rel="alternate" type="text/markdown">` in each page. *(Pond, 2026-12-06: missed in the first routine)*
+21b. **`llms.txt` links every main page as a markdown link,** also the home page, about and contact. A URL in a sentence is not a link that tools follow. *(JU Bygg, Björkstaden, 2026-12-06)*
+21c. **`.txt` and `.md` files get `charset=utf-8` in the Content-Type header** (`vercel.json` or `firebase.json`). Without it, å, ä and ö can show as broken characters. *(Pond, 2026-12-06)*
 
 ## D. Indexing after launch
 

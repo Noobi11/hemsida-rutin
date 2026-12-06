@@ -17,7 +17,7 @@ bad = 0
 for p, t in sorted(pages.items()):
     if p in ('/404', '/_not-found', '/404.html'):
         continue
-    body = re.sub(r'<script.*?</script>|<style.*?</style>', '', t, flags=re.S)
+    body = re.sub(r'<script.*?</script>|<style.*?</style>|<noscript.*?</noscript>', '', t, flags=re.S)
     issues = []
     h1 = len(re.findall(r'<h1[\s>]', body))
     if h1 != 1: issues.append(f'{h1} h1')
@@ -45,7 +45,7 @@ for p, t in sorted(pages.items()):
     if issues:
         bad += 1
         print(p, '|', '; '.join(issues))
-for need in ('/robots.txt', '/sitemap.xml', '/llms.txt'):
+for need in ('/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt'):
     if need not in files: print('MISSING', need); bad += 1
 print(len(pages), 'pages,', bad, 'with remarks')
 sys.exit(1 if bad else 0)
