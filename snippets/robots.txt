@@ -1,0 +1,14 @@
+# LIVE site (lesson 19: do not block AI crawlers)
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+
+# ---------------------------------------------------------------
+# TEST address only (lesson 62). Replace the whole file with:
+#
+# User-agent: *
+# Disallow: /
+#
+# and send the header "X-Robots-Tag: noindex" (see vercel.json).
+# Remove both at launch.

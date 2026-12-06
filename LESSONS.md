@@ -1,0 +1,117 @@
+# Lessons
+
+Lessons from the websites we built. `ROUTINE.md` turns them into steps.
+Lessons 1–69 were collected on 2026-12-06 from earlier projects. Add new lessons at the end,
+with the date, the site, what happened and the rule.
+
+Format for new lessons:
+
+```
+### 70. Short rule (YYYY-MM-DD, site)
+What happened. Why it matters. The fix, and where the snippet or tool is.
+```
+
+## A. Site name, logo and favicon in Google
+
+1. **The site name is the name, not the domain.** `WebSite` JSON-LD only on the home page, with the same name in `og:site_name`, `applicationName`, `Organization` and at the end of every title ("… | Name"). Google showed the domain until all of these matched. *(Björkstaden, NK Solutions, Pond)*
+2. **Shared names need the domain last in `alternateName`.** A unique name gets no domain in `alternateName`. A name that other companies also use gets the lowercase domain last, plus the spellings people search for ("NKSolutions", "Polar Scrims"). *(NK Solutions, 2026-11-26)*
+3. **Favicon in multiples of 48 px.** 48, 96, 192 and `favicon.ico`, plus `icon.svg` and a 180 px Apple icon. Google uses a 48 px grid. *(JU Bygg, Pond)*
+4. **The logo is never stretched.** Square, centred in Google's round icon, transparent in the tab. The Organization logo is square. *(Björkstaden)*
+5. **Share image on every page.** 1200x630 and a large Twitter card. In Next.js, a page's `openGraph` replaces the parent's, so set the image in every page. *(Pond)*
+6. **Never change the client's logo.** *(NK Solutions)*
+
+## B. SEO
+
+7. **Every page has its own title, description, canonical and hreflang** (sv, en, x-default). *(all)*
+8. **Titles use one style**, for example a capital letter after "–". *(Björkstaden)*
+9. **Subpage titles in Google must match the page**, for example "Fälgrenovering". *(Björkstaden)*
+10. **Structured data:** Organization (logo, `sameAs`, contactPoint), WebSite, FAQPage, BreadcrumbList, Article, DefinedTermSet. *(NK Solutions, Pond)*
+11. **Many real subpages and a large footer with links** (services, guides, glossary, cities). This gives sitelinks under the result in Google. *(NK Solutions, JU Bygg, Pond)*
+12. **No `#` in links to pages.** Use real URLs (`/services`, not `/#services`). The owner found `#` URLs ugly, and Google does not index sections as pages. *(Polar Scrims, NK Solutions)*
+13. **No wrong dates in the sitemap.** `lastModified` is never in the future. Leave it out if you do not know it. *(Pond)*
+14. **An unknown URL gives a real 404**, not a copy of the home page (a catch-all rewrite caused this). *(Pond)*
+15. **Text loaded by JS after load is not seen by Google.** Render it in the HTML. The legal pages were fetched on the client and were empty for crawlers. *(Pond)*
+16. **Link social profiles** with `sameAs` and icons. *(Björkstaden)*
+17. **Same name, address and phone everywhere**, organisation number in the footer. Build a Google Business Profile and directory entries. *(Björkstaden, NK Solutions)*
+
+## C. GEO (AI search)
+
+18. **`llms.txt` per llmstxt.org:** H1, quote, sections with links, "Optional". Generate it in the build so new pages come with it. *(Pond)*
+19. **robots.txt must not block GPTBot, ClaudeBot or PerplexityBot.** *(NK Solutions)*
+20. **English version under `/en` with a language switch.** *(NK Solutions, Pond)*
+21. **One H1 per page, clean heading order, facts in plain text:** prices and what is included. AI answers quote plain facts. *(NK Solutions)*
+
+## D. Indexing after launch
+
+22. **Search Console:** verify, submit the sitemap, request indexing. *(all)*
+23. **Bing Webmaster Tools and IndexNow** (key file in the root). *(Polar Scrims, NK Solutions)*
+24. **Wait 2–4 weeks before you change more code for the site name.** Google updates the name and icon slowly. *(NK Solutions)*
+
+## E. Mobile: no twitch
+
+25. **Lock the screen height in px once.** Set `--vp` at load and measure again only when the width changes. Never use vh, svh, dvh or `innerHeight` for screen-tall parts. The address bar changes the height while you scroll, and everything that depends on it jumps. This was the most annoying bug on several sites. See `snippets/viewport-lock.html`. *(NK Solutions, Pond, Björkstaden)*
+26. **`overflow-x: clip` on html and body, in `<head>`.** No white edge on the right and no zoom out. *(Björkstaden, NK Solutions)*
+27. **All images have width and height**, so nothing jumps when they load. *(NK Solutions)*
+28. **Fonts: preload and `display: block`**, so the text does not change font while it loads. *(Pond)*
+29. **Sections that slide over a fixed hero start at least 25 % of a screen height lower.** *(NK Solutions)*
+30. **Test with `tools/mobile-test.mjs` and `tools/review.mjs` before every launch.** *(NK Solutions)*
+
+## F. Video and images
+
+31. **Background video always plays:** `muted`, `playsinline`, `autoplay`, and starts again when the visitor comes back to the tab. Never a play button. *(Björkstaden)*
+32. **The dark overlay on the video stays all the time**, not only for the first second. *(Björkstaden)*
+33. **Compress all video and images.** Video with `faststart` and no metadata. *(Björkstaden, NK Solutions)*
+34. **No file names or metadata that show AI** (visible in F12). *(NK Solutions)*
+35. **iPhone and iPad: check edges and white gaps around video.** *(Björkstaden)*
+
+## G. Accessibility
+
+36. **Contrast at least 4.5:1 on all text.** *(Pond)*
+37. **Dark mode:** a real dark theme, or `color-scheme: only light`, so text does not turn pale when the browser forces dark mode. *(Pond)*
+38. **Skip link and `<main id="main">`.** *(Pond)*
+39. **Tap targets at least 24 px.** *(Pond)*
+40. **Text at least 12 px, and `text-wrap` balance/pretty.** *(Pond)*
+41. **`lang` on parts in another language.** *(Pond)*
+42. **`prefers-reduced-motion` stops animations.** *(Pond)*
+43. **Run `impeccable` detect/audit and Chrome's Modern Web Guidance.** *(Pond)*
+
+## H. Design and content
+
+44. **One message in the hero and one thread through the page.** *(NK Solutions, 2026-12-06)*
+45. **No "AI slop":** no labels above headings, no two-colour headings, no grids of identical cards, no coloured underlines on words. Use the frontend-design skill. *(NK Solutions, Polar Scrims, Pond)*
+46. **Start from the client's own identity and real photos.** *(NK Solutions)*
+47. **Animations are fast and start only when the part is on screen.** *(Pond)*
+48. **Never invent reviews, numbers or certifications.** Show reviews only when they are real. *(Pond, NK Solutions)*
+49. **Text never leaves its box, also with long words.** *(NK Solutions templates)*
+50. **Do not show "coming soon" when there is nothing.** *(Polar Scrims)*
+51. **A service page does not show the list of services again at the top.** *(Björkstaden)*
+
+## I. Header, menu and footer
+
+52. **Mobile menu:** clean, languages written out ("Svenska / English"), submenus as accordions. *(Polar Scrims, Pond)*
+53. **A `fixed` menu inside a header with `backdrop-filter` gets stuck** (the filter makes a new containing block). Put the menu outside the header. *(Pond)*
+54. **Only one active item in the menu. Menu items on the same height.** *(Björkstaden)*
+55. **The footer is always at the bottom, also on short pages.** *(Polar Scrims)*
+56. **FAQ topics become a dropdown on mobile.** *(Pond)*
+
+## J. Forms, analytics and legal
+
+57. **Forms:** file upload when needed, a note to check the spam folder, a thank-you page or an event for conversions. *(Björkstaden)*
+58. **Analytics and ad tags load only after consent.** *(NK Solutions, Pond)*
+59. **Keep click tracking when a page is rebuilt.** *(Pond)*
+60. **Privacy policy and terms linked in the footer.** *(NK Solutions, Pond)*
+61. **Apps: validate everything on the server.** The user can never change credits in the browser. *(Polar Scrims)*
+
+## K. Hosting and launch
+
+62. **Test address with `noindex` and `Disallow: /`.** Remove both at launch. *(NK Solutions, Pond)*
+63. **One repo per client site**, where a push to main is live. Never connect a client project to another client's repo. *(JU Bygg)*
+64. **Never push live without approval.** *(Björkstaden)*
+65. **Vercel CLI: deploy with `--archive=tgz`** (many small files fail without it). *(NK Solutions)*
+66. **DNS: never touch MX, SPF or DMARC when you move a domain.** Copy the mail records if the nameservers move. *(Polar Scrims, JU Bygg)*
+67. **www → apex, and old domains redirect with 301/308.** *(NK Solutions)*
+68. **A "built by" credit in the footer: ask the owner first.** An "About this website" page is an option that does not look like a watermark. *(Björkstaden, Polar Scrims, Pond)*
+
+## L. The routine
+
+69. **Read the routine at every website build. Add a lesson after every large fix.** *(2026-12-06)*

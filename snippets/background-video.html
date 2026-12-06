@@ -1,0 +1,28 @@
+<!-- Background video that always plays (lessons 31–33). No play button, ever. -->
+<div class="bgv">
+  <video class="bgv__video" muted playsinline autoplay loop preload="auto"
+         poster="/video/hero-poster.webp" width="1920" height="1080" aria-hidden="true">
+    <source src="/video/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="bgv__shade"></div>  <!-- lesson 32: the dark overlay stays all the time -->
+</div>
+<style>
+  .bgv { position: relative; height: var(--vp, 100svh); overflow: hidden; }
+  .bgv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bgv__shade { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+</style>
+<script>
+  // iOS pauses video in a hidden tab or in Low Power Mode. Start it again.
+  (function () {
+    var v = document.querySelector('.bgv__video');
+    function play() { var p = v.play(); if (p) p.catch(function () {}); }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+    window.addEventListener('pageshow', play);
+    document.addEventListener('touchstart', play, { once: true, passive: true });
+    play();
+  })();
+</script>
+<!--
+  Compress (lesson 33), no audio, no metadata, fast start:
+  ffmpeg -i in.mov -an -map_metadata -1 -vf "scale=1920:-2" -c:v libx264 -crf 26 -preset slow -movflags +faststart hero.mp4
+-->

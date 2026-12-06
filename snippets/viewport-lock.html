@@ -1,0 +1,36 @@
+<!--
+  Viewport lock: stops the scroll twitch on phones (ROUTINE.md section 0, lesson 25).
+  Put this in <head>, before any CSS that uses --vp. It runs before the first paint.
+
+  - --vp is the screen height in px, measured once.
+  - It is measured again only when the WIDTH changes (rotation, desktop resize).
+  - The address bar showing or hiding changes only the height, so --vp stays the same
+    and nothing moves.
+-->
+<script>
+  (function () {
+    var root = document.documentElement, w = 0;
+    function lock() {
+      if (window.innerWidth === w) return;          // height-only change: ignore
+      w = window.innerWidth;
+      root.style.setProperty('--vp', window.innerHeight + 'px');
+    }
+    lock();
+    window.addEventListener('resize', lock);
+    window.addEventListener('orientationchange', function () { w = 0; setTimeout(lock, 300); });
+  })();
+</script>
+<style>
+  html, body { overflow-x: clip; }                  /* lesson 26: no white edge, no zoom out */
+  .hero { min-height: var(--vp, 100svh); }          /* the fallback is used only without JS */
+  /* Canvas, pinned and sticky sections: size from --vp, never from vh/dvh/innerHeight. */
+</style>
+
+<!--
+  React / Next.js: put the same script in the root layout's <head> with
+  <script dangerouslySetInnerHTML={{ __html: '...' }} />.
+  A canvas or WebGL scene: read the height with
+    parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vp'))
+  and resize only when the width changes.
+  GSAP: ScrollTrigger.config({ ignoreMobileResize: true });
+-->

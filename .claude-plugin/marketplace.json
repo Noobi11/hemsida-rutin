@@ -1,0 +1,11 @@
+{
+  "name": "hemsida-rutin",
+  "owner": { "name": "Noobi11" },
+  "plugins": [
+    {
+      "name": "website-routine",
+      "source": "./",
+      "description": "A checklist, lessons, snippets and test tools for every website build."
+    }
+  ]
+}

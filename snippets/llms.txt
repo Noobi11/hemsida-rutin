@@ -1,0 +1,29 @@
+# Name
+
+> One or two sentences: what the company does, for whom, where. Plain facts.
+
+Key facts: price from X kr/month, what is included, service area, contact e-mail.
+
+## Pages
+
+- [Services](https://example.com/services): what we do and what it costs
+- [How it works](https://example.com/how-it-works): the steps from first contact to done
+- [FAQ](https://example.com/faq): common questions with short answers
+
+## Guides
+
+- [Guide title](https://example.com/guides/slug): one line about the guide
+
+## Optional
+
+- [Privacy policy](https://example.com/privacy)
+- [Terms](https://example.com/terms)
+
+<!--
+  Generate this file in the build, so new pages are added (lesson 18).
+  Next.js (static export): app/llms.txt/route.ts
+    export const dynamic = "force-static";
+    export function GET() { return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } }); }
+  Astro: src/pages/llms.txt.ts with export const GET.
+  Remove this comment in the real file.
+-->
