@@ -108,8 +108,13 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
       who it is for. [21]
 - [ ] AI-facing text has concrete facts with numbers. Extra services are capabilities with a
       condition, not hedges. No certification claims, no negative facts in `llms.txt`. [75]
-- [ ] Forms have `toolname` and `tooldescription` (declarative WebMCP). [71]
+- [ ] Forms have `toolname` and `tooldescription` (declarative WebMCP), also a chat box. Every
+      field has a `name` and a `<label>` (or `toolparamdescription`); name, email and phone have
+      `autocomplete`. `tools/seo.py` checks it. [71, 83]
 - [ ] Run Lighthouse "Agentic browsing" (Chrome 150+): `/llms.txt` gives 200, labels, CLS. [70]
+- [ ] Modern HTML and CSS instead of old JS patterns: `<dialog closedby="any">`, `popover`,
+      `:user-invalid`, `field-sizing: content`, `light-dark()`; scripts from a CDN have
+      `integrity` and `crossorigin`. [84]
 
 ### Video and images
 - [ ] Background video: `muted playsinline autoplay loop`, starts again on `visibilitychange`.
@@ -189,6 +194,14 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] Check again after 2–4 weeks before you change more code for the site name or icon. [24]
 
 ## 5. Keep this routine alive
+
+Sources to read again at each run, so the owner does not need to send links. Note what changed
+as a lesson:
+- Lighthouse agentic browsing: https://developer.chrome.com/docs/lighthouse/agentic-browsing
+  (index of all audits: https://developer.chrome.com/docs/lighthouse/llms.txt)
+- WebMCP: https://developer.chrome.com/docs/ai/webmcp
+- Modern web guidance (Chrome): https://developer.chrome.com/docs/modern-web-guidance
+- llms.txt spec: https://llmstxt.org/
 
 - [ ] After every large fix or a bug that took time, add a lesson to `LESSONS.md` (date, site,
       what happened, the rule). If it is a new rule, add a step here. [69]
