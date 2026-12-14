@@ -12,7 +12,7 @@ root is the clone path in the local rules file (see step 2). The root holds:
 - `LESSONS.md`: why each step exists. Read the lesson when a step is not clear.
 - `snippets/`: code to copy (viewport lock, head basics, background video, robots.txt,
   vercel.json, llms.txt, JSON-LD, favicon set).
-- `tools/`: test tools (Node 22+ and Python 3.11+, no packages needed).
+- `tools/`: test tools and `indexnow.mjs` (Node 22+ and Python 3.11+, no packages needed).
 
 ## When to use it
 

@@ -39,7 +39,11 @@ subtype) instead of `Organization` for a business with an address, and add `addr
 
 `name` must be the same as `og:site_name`, `applicationName` and the end of every title.
 `alternateName` (lesson 2): for a unique name, leave out the domain. For a shared name, put the
-lowercase domain last.
+lowercase domain last. Put the same list in `Organization.alternateName`.
+
+`alternateName` does not make a search for the name work on its own (lesson 78). The name, written
+the way people type it ("Polar Scrims", with the space), must also be visible text on the home
+page: in the H1 or the first sentence under it. Not as a small label above the H1 (lesson 45).
 
 ## BreadcrumbList (every subpage)
 
@@ -88,6 +92,7 @@ lowercase domain last.
 <title>Page – Topic | Name</title>
 <meta name="description" content="100–160 characters." />
 <link rel="canonical" href="https://example.com/page" />
+<!-- hreflang only when the page exists in more than one language. One-language site: leave all three out. -->
 <link rel="alternate" hreflang="sv" href="https://example.com/page" />
 <link rel="alternate" hreflang="en" href="https://example.com/en/page" />
 <link rel="alternate" hreflang="x-default" href="https://example.com/page" />

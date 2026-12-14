@@ -1,4 +1,10 @@
 # LIVE site (lesson 19: do not block AI crawlers)
+# "Allow: /" for * lets every bot in, also the AI search bots that decide if the site is in
+# AI answers: OAI-SearchBot and ChatGPT-User (ChatGPT), Claude-SearchBot and Claude-User (Claude),
+# PerplexityBot and Perplexity-User, and Bingbot (ChatGPT's web search uses Bing).
+# Never add a group with "Disallow: /" for them. On Cloudflare, check that "Block AI bots" and
+# the managed robots.txt are off: they block these bots without a change in this file.
+# Disallow only private paths (/api/, /auth/, /admin); tools/seo.py treats them as server routes.
 User-agent: *
 Allow: /
 
@@ -10,5 +16,7 @@ Sitemap: https://example.com/sitemap.xml
 # User-agent: *
 # Disallow: /
 #
-# and send the header "X-Robots-Tag: noindex" (see vercel.json).
-# Remove both at launch.
+# and send the header "X-Robots-Tag: noindex". In vercel.json on the TEST project only, add this
+# as the first item of "headers":
+#   { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+# Remove both at launch. snippets/vercel.json does not have it, so a copy never hides a live site.

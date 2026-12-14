@@ -11,6 +11,9 @@ if not root:
 rows = []
 for f in glob.glob(f'{root}/**/*.html', recursive=True):
     t = open(f, encoding='utf8').read()
+    # 404 pages and noindex pages are not in search results, so their titles do not count.
+    if os.path.basename(f) in ('404.html', '_not-found.html') or re.search(r'<meta[^>]+name="robots"[^>]+noindex', t):
+        continue
     m = re.search(r'<title>(.*?)</title>', t, re.S)
     ti = html.unescape(m.group(1)).strip() if m else ''
     d = re.search(r'<meta name="description" content="([^"]*)"', t)
@@ -24,7 +27,10 @@ for p, ti, d in sorted(rows):
     issues = []
     if not ti: issues.append('no title')
     elif len(ti) > 62: issues.append(f'title {len(ti)} chars')  # Bing warns over 70, Google cuts near 60 (lesson 72)
-    if ti and site and not ti.endswith(' | ' + site) and ti != site: issues.append(f'title does not end with "| {site}"')
+    # The home page may start with the name instead ("Name | What it is"), as Google suggests.
+    home = p in ('index.html',)
+    if ti and site and not ti.endswith(' | ' + site) and ti != site and not (home and ti.startswith(site + ' | ')):
+        issues.append(f'title does not end with "| {site}"')
     if not d: issues.append('no description')
     elif len(d) > 155: issues.append(f'description {len(d)} chars')
     elif len(d) < 100: issues.append(f'short description {len(d)}')

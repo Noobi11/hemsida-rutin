@@ -61,6 +61,8 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] `WebSite` JSON-LD only on the home page. [1]
 - [ ] Unique name: no domain in `alternateName`. Shared name: put the lowercase domain **last**
       in `alternateName`, plus spelling variants people search for. [2]
+- [ ] The name, written the way people search for it (with spaces), is visible text on the home
+      page: in the H1 or the first sentence. Not a small label above the H1. [78, 45]
 - [ ] Favicon set: `favicon.ico` (16, 32, 48), `icon.svg`, PNG at 48, 96 and 192, and
       `apple-touch-icon` at 180. See `snippets/favicon.md`. [3]
 - [ ] The icon is square, centred, not stretched, transparent in the tab. The Organization logo
@@ -69,7 +71,9 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
       every page's metadata if the framework replaces the parent's Open Graph. [5]
 
 ### SEO
-- [ ] Every page: its own title and description, canonical, and hreflang (sv, en, x-default). [7]
+- [ ] Every page: its own title and description, and a canonical. hreflang (sv, en, x-default)
+      only when the site has more than one language. [7]
+- [ ] Private pages (app, login, admin) have `noindex` and are not in the sitemap. [80]
 - [ ] Title 60 characters or less, description 155 or less. Every content image has real alt
       text; `alt=""` only with `aria-hidden="true"`. [72]
 - [ ] When the home page changes, check every subpage that repeats its facts or components. [76]
@@ -95,7 +99,9 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
       (copy it into the site's `scripts/`). Static site without a build: run it, and commit the
       files. [21a]
 - [ ] `.txt` and `.md` files are sent with `charset=utf-8` (see `snippets/vercel.json`). [21c]
-- [ ] `robots.txt` does not block GPTBot, ClaudeBot, PerplexityBot or Google-Extended. [19]
+- [ ] `robots.txt` does not block the AI search bots: OAI-SearchBot, ChatGPT-User,
+      Claude-SearchBot, Claude-User, PerplexityBot, Bingbot. On Cloudflare, "Block AI bots" is
+      off. `tools/seo.py` checks the file. [19]
 - [ ] One H1 per page, clean heading order, facts in plain text: prices, what is included,
       who it is for. [21]
 - [ ] AI-facing text has concrete facts with numbers. Extra services are capabilities with a
@@ -155,10 +161,13 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] `node tools/mobile-test.mjs <url> <every page>`: no TWITCH, no overflow. **(gate)** [25, 30]
 - [ ] `node tools/review.mjs <url>`: no overflow, broken images, small text or console errors on
       four devices. [30]
-- [ ] `python tools/seo.py` and `python tools/titles.py` on the build folder: no remarks. [7–15]
+- [ ] `python tools/seo.py <build> --routes a,b` and `python tools/titles.py <build>`: no remarks.
+      `--routes` lists paths the server answers without a file (no leading `/` in Git Bash).
+      [7–15, 80]
 - [ ] `node tools/speed.mjs <url> /`: LCP good or ok, CLS under 0.1. [27, 28]
 - [ ] Test address has `noindex` and `Disallow: /`. Remove both on the live domain, and check
-      that the live robots.txt allows crawling. [62]
+      that the live robots.txt allows crawling and the live pages send no `X-Robots-Tag: noindex`
+      (`curl -sI https://domain/ | grep -i robots`). [62]
 - [ ] `www` redirects to the apex (or the other way). Old domains redirect with 301/308. [67]
 - [ ] DNS: never touch MX, SPF, DKIM or DMARC. If nameservers move, copy the mail records
       first. [66]
@@ -167,7 +176,10 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 ## 4. After launch
 
 - [ ] Google Search Console: verify, submit the sitemap, request indexing of the main pages. [22]
-- [ ] Bing Webmaster Tools and IndexNow (key file in the root). [23]
+- [ ] Bing Webmaster Tools and IndexNow: key file in the build folder, copy `tools/indexnow.mjs`
+      into the site. [23, 79]
+- [ ] After **every** push that changes pages, when the deploy is live: run IndexNow and commit
+      `indexnow-sent.json`. [79]
 - [ ] After 1–2 weeks: search `site:domain` and the name in quotes on bing.com. Not there means
       not in ChatGPT's web answers. Request indexing. [73]
 - [ ] Local business: Google Business Profile, Bing Places, directories with the same name,
