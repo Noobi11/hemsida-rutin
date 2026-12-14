@@ -70,6 +70,10 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 
 ### SEO
 - [ ] Every page: its own title and description, canonical, and hreflang (sv, en, x-default). [7]
+- [ ] Title 60 characters or less, description 155 or less. Every content image has real alt
+      text; `alt=""` only with `aria-hidden="true"`. [72]
+- [ ] When the home page changes, check every subpage that repeats its facts or components. [76]
+- [ ] `#anchor` links from another page land on the anchor (prerendered SPAs reset the scroll). [77]
 - [ ] Titles use the same style everywhere. Subpage titles say what the page is. [8, 9]
 - [ ] JSON-LD: Organization (logo, `sameAs`, contactPoint), WebSite (home only), BreadcrumbList,
       FAQPage, Article, DefinedTermSet where it fits. See `snippets/jsonld.md`. [10]
@@ -94,6 +98,10 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] `robots.txt` does not block GPTBot, ClaudeBot, PerplexityBot or Google-Extended. [19]
 - [ ] One H1 per page, clean heading order, facts in plain text: prices, what is included,
       who it is for. [21]
+- [ ] AI-facing text has concrete facts with numbers. Extra services are capabilities with a
+      condition, not hedges. No certification claims, no negative facts in `llms.txt`. [75]
+- [ ] Forms have `toolname` and `tooldescription` (declarative WebMCP). [71]
+- [ ] Run Lighthouse "Agentic browsing" (Chrome 150+): `/llms.txt` gives 200, labels, CLS. [70]
 
 ### Video and images
 - [ ] Background video: `muted playsinline autoplay loop`, starts again on `visibilitychange`.
@@ -160,6 +168,10 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 
 - [ ] Google Search Console: verify, submit the sitemap, request indexing of the main pages. [22]
 - [ ] Bing Webmaster Tools and IndexNow (key file in the root). [23]
+- [ ] After 1–2 weeks: search `site:domain` and the name in quotes on bing.com. Not there means
+      not in ChatGPT's web answers. Request indexing. [73]
+- [ ] Local business: Google Business Profile, Bing Places, directories with the same name,
+      address and phone, and real reviews. These decide "best X in region" answers. [74]
 - [ ] Check again after 2–4 weeks before you change more code for the site name or icon. [24]
 
 ## 5. Keep this routine alive

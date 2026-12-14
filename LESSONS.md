@@ -63,7 +63,7 @@ What happened. Why it matters. The fix, and where the snippet or tool is.
 
 31. **Background video always plays:** `muted`, `playsinline`, `autoplay`, and starts again when the visitor comes back to the tab. Never a play button. *(Björkstaden)*
 32. **The dark overlay on the video stays all the time**, not only for the first second. *(Björkstaden)*
-33. **Compress all video and images.** Video with `faststart` and no metadata. *(Björkstaden, NK Solutions)*
+33. **Compress all video and images.** Video with `faststart` and no metadata. See `snippets/compress-media.md`. *(Björkstaden, NK Solutions)*
 34. **No file names or metadata that show AI** (visible in F12). *(NK Solutions)*
 35. **iPhone and iPad: check edges and white gaps around video.** *(Björkstaden)*
 
@@ -118,3 +118,14 @@ What happened. Why it matters. The fix, and where the snippet or tool is.
 ## L. The routine
 
 69. **Read the routine at every website build. Add a lesson after every large fix.** *(2026-12-06)*
+
+## M. AI agents, Bing and AI copy (2026-12-14)
+
+70. **Lighthouse has an "Agentic browsing" category** (Chrome 150 or later). It checks that `/llms.txt` does not give a server error (a 404 is "not applicable"), accessible names and labels, layout stability (CLS), WebMCP on forms, and `ard.json`. `ard.json` (Agentic Resource Discovery, spec v0.91) is optional and new: watch it, do not add it yet. *(Björkstaden)*
+71. **Forms get declarative WebMCP:** `toolname` and `tooldescription` on the `<form>`, so AI agents in the browser know what the form does. React types do not know the attributes, so spread them: `{...{ toolname: "request_quote", tooldescription: "..." }}`. *(Björkstaden)*
+72. **Bing counts `alt=""` as missing alt text.** Every content image gets a short description. Use `alt=""` only on a decorative image that also has `aria-hidden="true"`. Titles over 70 characters also give a Bing warning; keep titles at 60 or less and descriptions at 155 or less. *(Björkstaden)*
+73. **"Added in Bing Webmaster Tools" does not mean "indexed".** Search `site:domain` and the company name in quotes on bing.com. ChatGPT's web search uses Bing, so a site Bing does not show is not in ChatGPT's answers. Use URL inspection, "Request indexing" and IndexNow. *(Björkstaden)*
+74. **AI answers for "best X in a region" use more than the site.** Local questions ("X in a town") use map data: Google Business Profile and Bing Places. Region questions use reviews (count and rating) and mentions on other sites, such as directories. The site text alone does not win them. *(Björkstaden)*
+75. **Write AI-facing text as concrete facts with numbers**, such as sizes, weights, lead times and named products. Write an extra service as a capability with its condition ("primer for harsh environments and on request"), not as a hedge ("primer if needed"). Never claim a certification the company does not have, and do not put negative facts ("no certifications") in `llms.txt`. Check facts with the owner. *(Björkstaden)*
+76. **When the home page changes, check every subpage that repeats its facts or components.** Use one component and one list of steps for a thing, and use it on both pages. Two copies drift apart. *(Björkstaden)*
+77. **A prerendered SPA that mounts with `createRoot` replaces the HTML, so `#anchor` links land at the top.** After mount, scroll to `location.hash`. Prefer hydration when the framework supports it. *(Björkstaden)*

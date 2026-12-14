@@ -23,10 +23,10 @@ bad = 0
 for p, ti, d in sorted(rows):
     issues = []
     if not ti: issues.append('no title')
-    elif len(ti) > 62: issues.append(f'title {len(ti)} chars')
+    elif len(ti) > 62: issues.append(f'title {len(ti)} chars')  # Bing warns over 70, Google cuts near 60 (lesson 72)
     if ti and site and not ti.endswith(' | ' + site) and ti != site: issues.append(f'title does not end with "| {site}"')
     if not d: issues.append('no description')
-    elif len(d) > 165: issues.append(f'description {len(d)} chars')
+    elif len(d) > 155: issues.append(f'description {len(d)} chars')
     elif len(d) < 100: issues.append(f'short description {len(d)}')
     if ti and tc[ti] > 1: issues.append('duplicate title')
     if d and dc[d] > 1: issues.append('duplicate description')

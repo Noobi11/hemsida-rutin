@@ -30,6 +30,9 @@ for p, t in sorted(pages.items()):
         except Exception: issues.append('broken JSON-LD')
     noalt = re.findall(r'<img(?![^>]*\balt=)[^>]*src="([^"]+)"', body)
     if noalt: issues.append('img without alt: ' + ', '.join(noalt[:2]))
+    # Bing counts alt="" as missing; allow it only on decorative images with aria-hidden (lesson 72).
+    emptyalt = [m for m in re.findall(r'<img\b[^>]*>', body) if re.search(r'\balt=""', m) and 'aria-hidden="true"' not in m]
+    if emptyalt: issues.append(f'{len(emptyalt)} img with empty alt and no aria-hidden')
     # '/#section' links point at a section of another page: use a real URL (lesson 12).
     # '#id' is fine when the id is on this page (a table of contents); otherwise it is broken.
     ids = set(re.findall(r'\bid="([^"]+)"', body))
