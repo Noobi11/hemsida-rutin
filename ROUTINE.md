@@ -82,7 +82,9 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] JSON-LD: Organization (logo, `sameAs`, contactPoint), WebSite (home only), BreadcrumbList,
       FAQPage, Article, DefinedTermSet where it fits. See `snippets/jsonld.md`. [10]
 - [ ] A large footer with links to all important subpages. [11]
-- [ ] No `#` in links to pages. `/services`, not `/#services`. [12]
+- [ ] No `#` in any link: not `/#services`, not `#contact`, not `#top`. Menu items and buttons go to
+      real pages (`/services`, `/contact`, `/`). A section without its own page stays out of the
+      menu. Only the skip link may use `#main`. [12, 82]
 - [ ] Sitemap with only real pages. No `lastModified` in the future; leave it out if you do not
       know it. [13]
 - [ ] An unknown URL gives a real 404 status, not a copy of the home page. [14]
