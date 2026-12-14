@@ -32,7 +32,8 @@ function toMarkdown(html) {
   h = h
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|svg|noscript|template|form|iframe|video|picture|nav|select)[\s>][\s\S]*?<\/\1>/gi, '')
-    .replace(/<([a-z0-9]+)[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(?:img|br|hr|input|source|wbr)\b[^>]*aria-hidden="true"[^>]*>/gi, '') // void elements: no closing tag
+    .replace(/<((?!(?:img|br|hr|input|source|wbr)\b)[a-z0-9]+)[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/\1>/gi, '')
     .replace(/<[^>]*class="[^"]*\b(skip-link|mobil|mobile|mobile-only)\b[^"]*"[^>]*>[\s\S]*?<\/[a-z]+>/gi, '')
     .replace(/\s+/g, ' ');
   h = h
