@@ -162,6 +162,12 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] Privacy policy and terms linked in the footer. [60]
 - [ ] Apps: validate everything on the server. The user can never change credits or prices in
       the browser. [61]
+- [ ] Payments: Stripe Checkout and Stripe's customer portal, so card details never touch the
+      site. Card payments ask for 3D Secure. The webhook checks the signature and also listens
+      for disputes and fraud warnings. [86, 87]
+- [ ] Before live payments, the owner checks Radar: payments with the highest risk are
+      blocked. [88]
+- [ ] Refunds, disputes and other money actions need the owner's yes. [89]
 
 ## 3. Before launch
 
