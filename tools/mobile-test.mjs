@@ -41,6 +41,7 @@ const MEASURE = `(() => {
   const out = {
     vp: root.getPropertyValue('--vp').trim() || root.getPropertyValue('--app-h').trim() || null,
     doc: document.documentElement.scrollHeight,
+    win: innerHeight,
     wide: document.documentElement.scrollWidth > innerWidth ? document.documentElement.scrollWidth : 0,
   };
   // Top position of every section and of the footer: catches content that moves.
@@ -58,7 +59,9 @@ const MEASURE = `(() => {
   return out;
 })()`;
 
-const diff = (a, b) => Object.keys(a).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]))
+// The browser reports a page height of at least the window height. So a short page grows with
+// the window without anything moving, and only a height above that is a twitch.
+const diff = (a, b) => Object.keys(a).filter((k) => k !== 'win' && (k !== 'doc' || b.doc !== Math.max(a.doc, b.win)) && JSON.stringify(a[k]) !== JSON.stringify(b[k]))
   .map((k) => `${k}: ${JSON.stringify(a[k])} -> ${JSON.stringify(b[k])}`);
 
 let failed = 0;
