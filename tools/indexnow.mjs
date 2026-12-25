@@ -42,7 +42,9 @@ for (const url of urls) {
   else console.warn('No built file for', url, '(sent anyway with --all)');
 }
 const changed = urls.filter((u) => all ? true : hashes[u] && sent[u] !== hashes[u]);
-if (!changed.length) { console.log('IndexNow: no changed pages.'); process.exit(0); }
+// Pages sent before that are no longer in the sitemap: removed or redirected. Send them once more, so the redirect is found.
+const gone = Object.keys(sent).filter((u) => !urls.includes(u));
+if (!changed.length && !gone.length) { console.log('IndexNow: no changed pages.'); process.exit(0); }
 
 // The key file must be live before the search engines check it.
 const keyUrl = `https://${host}/${keyFile}`;
@@ -52,12 +54,13 @@ if (live.trim() !== key) throw new Error(`${keyUrl} is not live yet. Wait for th
 const res = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  body: JSON.stringify({ host, key, keyLocation: keyUrl, urlList: changed }),
+  body: JSON.stringify({ host, key, keyLocation: keyUrl, urlList: [...changed, ...gone] }),
 });
-console.log(`IndexNow: ${res.status} ${res.statusText} for ${changed.length} page(s):\n  ${changed.join('\n  ')}`);
+console.log(`IndexNow: ${res.status} ${res.statusText} for ${changed.length} page(s) and ${gone.length} removed:\n  ${[...changed, ...gone].join('\n  ')}`);
 if (res.status === 200 || res.status === 202) {
   const done = Object.fromEntries(changed.filter((u) => hashes[u]).map((u) => [u, hashes[u]]));
-  writeFileSync(stateFile, `${JSON.stringify({ ...sent, ...done }, null, 2)}\n`);
+  const next = Object.fromEntries(Object.entries({ ...sent, ...done }).filter(([u]) => !gone.includes(u)));
+  writeFileSync(stateFile, `${JSON.stringify(next, null, 2)}\n`);
   console.log('Commit', stateFile);
 } else {
   process.exitCode = 1;

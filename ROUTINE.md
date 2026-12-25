@@ -92,6 +92,7 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] City, region and product pages: each one has its own facts, project and questions. Run
       `python tools/overlap.py <build> <folder>`: under 50 % shared text. No own facts means no page:
       redirect it with 301. [90]
+- [ ] Every claim about a client project is checked against the live client site. [98]
 - [ ] Before you write or remove such pages, check the average position in Search Console. [91]
 - [ ] FAQ: visible questions that fit the page, not the same list on every page. Google shows no FAQ
       results since May 2026. [94]
@@ -206,7 +207,7 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] Bing Webmaster Tools and IndexNow: key file in the build folder, copy `tools/indexnow.mjs`
       into the site. [23, 79]
 - [ ] After **every** push that changes pages, when the deploy is live: run IndexNow and commit
-      `indexnow-sent.json`. [79]
+      `indexnow-sent.json`. It also reports removed pages once. [79, 99]
 - [ ] After 1–2 weeks: search `site:domain` and the name in quotes on bing.com. Not there means
       not in ChatGPT's web answers. Request indexing. [73]
 - [ ] Local business: Google Business Profile, Bing Places, directories with the same name,
