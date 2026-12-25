@@ -37,6 +37,7 @@ not run it again. Run only the tools again when you need to check a fix.
    - `node <root>/tools/mobile-test.mjs <url> <every page>` (must show no TWITCH)
    - `node <root>/tools/review.mjs <url>`
    - `python <root>/tools/seo.py <build-folder>` and `python <root>/tools/titles.py <build-folder>`
+   - `python <root>/tools/overlap.py <build-folder>` (pages that are almost copies of each other)
    - `node <root>/tools/speed.mjs <url> /`
    On Windows Git Bash, put `MSYS_NO_PATHCONV=1` in front of the Node commands.
 6. Never push a site live without the owner's approval.

@@ -18,6 +18,7 @@ The most important rule: **no scroll twitch on phones.** See section 0 in `ROUTI
 | `tools/seo.py` | Built HTML: h1, canonical, og:image, lang, JSON-LD, alt text, `#` links, thin pages, broken links, noindex pages in the sitemap, robots.txt blocks, robots/sitemap/llms.txt/llms-full.txt |
 | `tools/llms-md.mjs` | After the build: a markdown copy of every page in `llms.txt`, `llms-full.txt`, and the `text/markdown` link in each page |
 | `tools/titles.py` | Built HTML: title and description length, duplicates, same site name at the end |
+| `tools/overlap.py` | Built HTML: pages that are almost copies of each other (city pages, product pages) |
 | `tools/speed.mjs` | FCP, LCP, CLS, requests and size on slow 4G |
 | `tools/indexnow.mjs` | After each deploy: sends the changed pages from the sitemap to IndexNow (Bing, ChatGPT search) |
 | `skills/website-routine/` | The Claude Code skill that loads the routine |
@@ -49,6 +50,7 @@ node tools/llms-md.mjs out https://example.com
 python tools/seo.py out --routes auth,dashboard
 node tools/indexnow.mjs public
 python tools/titles.py out
+python tools/overlap.py out
 node tools/speed.mjs https://test-address.vercel.app /
 ```
 

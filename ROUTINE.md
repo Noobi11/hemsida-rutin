@@ -89,6 +89,13 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
       know it. [13]
 - [ ] An unknown URL gives a real 404 status, not a copy of the home page. [14]
 - [ ] All text that matters is in the HTML. Text loaded by JS after load is not seen. [15]
+- [ ] City, region and product pages: each one has its own facts, project and questions. Run
+      `python tools/overlap.py <build> <folder>`: under 50 % shared text. No own facts means no page:
+      redirect it with 301. [90]
+- [ ] Before you write or remove such pages, check the average position in Search Console. [91]
+- [ ] FAQ: visible questions that fit the page, not the same list on every page. Google shows no FAQ
+      results since May 2026. [94]
+- [ ] Two sites in the same language: decide which country each one is for. [96]
 - [ ] Social profiles in `sameAs` and as icons. Same name, address and phone everywhere;
       organisation number in the footer. [16, 17]
 
@@ -108,6 +115,9 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
       who it is for. [21]
 - [ ] AI-facing text has concrete facts with numbers. Extra services are capabilities with a
       condition, not hedges. No certification claims, no negative facts in `llms.txt`. [75]
+- [ ] Every number, example and case on the page is true and has a source. No invented customers, also
+      not in graphics. [92]
+- [ ] Read `llms-full.txt` and one `.md` copy: no test text, hidden buttons or old prices. [93]
 - [ ] Forms have `toolname` and `tooldescription` (declarative WebMCP), also a chat box. Every
       field has a `name` and a `<label>` (or `toolparamdescription`); name, email and phone have
       `autocomplete`. `tools/seo.py` checks it. [71, 83]
@@ -140,6 +150,8 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] No "AI slop": no small labels above headings, no two-colour headings, no grids of the same
       card, no coloured underlines on words. Use the frontend-design skill. [45]
 - [ ] Animations are fast and start only when the element is on screen. [47]
+- [ ] New site: the heading and one button are visible at once, also when an intro plays. Existing
+      site: ask the owner first. [95]
 - [ ] Text never leaves its box, also with long words (`overflow-wrap: anywhere` on narrow
       boxes). [49]
 - [ ] No "coming soon" for things that do not exist. [50]
@@ -158,6 +170,7 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] Forms: file upload when needed, a note to check the spam folder, a thank-you page or a
       conversion event. [57]
 - [ ] Analytics and ad tags load only after consent. [58]
+- [ ] The cookie box does not cover the heading or the main button on a phone. [97]
 - [ ] Keep click tracking when you rebuild a page. [59]
 - [ ] Privacy policy and terms linked in the footer. [60]
 - [ ] Apps: validate everything on the server. The user can never change credits or prices in
@@ -177,6 +190,7 @@ If the test shows TWITCH, fix the cause. Do not hide it with a transition or a d
 - [ ] `python tools/seo.py <build> --routes a,b` and `python tools/titles.py <build>`: no remarks.
       `--routes` lists paths the server answers without a file (no leading `/` in Git Bash).
       [7–15, 80]
+- [ ] `python tools/overlap.py <build>`: no pages that are almost copies of each other. [90]
 - [ ] `node tools/speed.mjs <url> /`: LCP good or ok, CLS under 0.1. [27, 28]
 - [ ] Test address has `noindex` and `Disallow: /`. Remove both on the live domain, and check
       that the live robots.txt allows crawling and the live pages send no `X-Robots-Tag: noindex`
